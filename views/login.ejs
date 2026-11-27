@@ -1,0 +1,24 @@
+<div class="form-card">
+<p class="eyebrow">Панель управления</p>
+<h1>Вход в админ-панель</h1>
+<p class="page-description">Войдите, чтобы управлять магазином.</p>
+<% if (error) { %>
+    <p class="notice notice-error" role="alert"><%= error %></p>
+<% } %>
+<form class="form-stack" action="/admin/login" method="post">
+    <div class="form-field">
+        <label for="login">Логин:</label>
+        <input id="login" type="text" name="login" required autocomplete="username">
+    </div>
+    <div class="form-field">
+        <label for="password">Пароль:</label>
+        <input id="password" type="password" name="password" required autocomplete="current-password">
+    </div>
+    <div class="form-actions">
+        <button type="submit">Войти</button>
+    </div>
+</form>
+<% if (firstAdmin) { %>
+    <p class="form-help">Первый вход? <a href="/admin/create_user">Создать администратора</a></p>
+<% } %>
+</div>

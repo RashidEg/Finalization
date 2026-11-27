@@ -1,0 +1,19 @@
+<a class="back-link" href="/catalog">← Вернуться в каталог</a>
+<p class="eyebrow">Заказ оформлен</p>
+<h1>Спасибо за заказ!</h1>
+<p class="notice" role="status">Номер вашего заказа: <strong><%= orderId %></strong></p>
+
+<% if (notice) { %>
+    <p class="notice"><%= notice %></p>
+<% } else if (orderStatus === 'active' && canCancel) { %>
+    <section class="cancel-order-panel">
+        <h2>Нужно отменить заказ?</h2>
+        <p class="page-description">Вы можете отменить его здесь. Заказ останется в истории магазина со статусом «Отменён».</p>
+        <form action="/cancel_order" method="post">
+            <input type="hidden" name="order_id" value="<%= orderId %>">
+            <button class="button button-quiet" type="submit">Отменить заказ</button>
+        </form>
+    </section>
+<% } else if (orderStatus === 'active') { %>
+    <p class="empty-state">Ссылка отмены доступна только в браузере, где оформлялся заказ.</p>
+<% } %>

@@ -1,0 +1,25 @@
+<div class="form-card">
+<p class="eyebrow">Панель управления</p>
+<h1><%= firstAdmin ? 'Создать первого администратора' : 'Добавить администратора' %></h1>
+<% if (typeof error !== 'undefined' && error) { %>
+    <p class="notice notice-error" role="alert"><%= error %></p>
+<% } %>
+<form class="form-stack" action="/admin/save_user" method="post">
+    <div class="form-field">
+        <label for="login">Логин:</label>
+        <input id="login" type="text" name="login" minlength="3" maxlength="255" required autocomplete="username">
+    </div>
+    <div class="form-field">
+        <label for="password">Пароль (не менее 8 символов):</label>
+        <input id="password" type="password" name="password" minlength="8" maxlength="72" required autocomplete="new-password">
+    </div>
+    <div class="form-field">
+        <label for="email">Электронная почта:</label>
+        <input id="email" type="email" name="email" maxlength="50" required autocomplete="email">
+    </div>
+    <div class="form-actions">
+        <button type="submit">Сохранить</button>
+    </div>
+</form>
+<p><a href="<%= firstAdmin ? '/admin/login' : '/admin' %>"><%= firstAdmin ? 'Ко входу' : 'Назад в админку' %></a></p>
+</div>

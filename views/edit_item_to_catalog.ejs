@@ -1,0 +1,31 @@
+<a class="back-link" href="/admin/catalog">← Назад к каталогу</a>
+<p class="eyebrow">Панель управления</p>
+<h1>Редактировать книгу</h1>
+
+<% if (error) { %>
+    <p class="notice notice-error" role="alert"><%= error %></p>
+<% } %>
+
+<form class="form-card form-stack" action="/admin/update_item_in_catalog" method="post">
+    <input type="hidden" name="id" value="<%= book.id %>">
+    <div class="form-field">
+        <label for="title">Название</label>
+        <input id="title" type="text" name="title" maxlength="255" value="<%= book.title %>" required>
+    </div>
+    <div class="form-field">
+        <label for="author">Автор</label>
+        <input id="author" type="text" name="author" maxlength="255" value="<%= book.author %>" required>
+    </div>
+    <div class="form-field">
+        <label for="pubyear">Год издания</label>
+        <input id="pubyear" type="number" name="pubyear" min="0" max="9999" value="<%= book.pubyear %>" required>
+    </div>
+    <div class="form-field">
+        <label for="price">Цена (руб.)</label>
+        <input id="price" type="number" name="price" min="0" max="999999" value="<%= book.price %>" required>
+    </div>
+    <div class="form-actions">
+        <button type="submit">Сохранить изменения</button>
+        <a href="/admin/catalog">Отмена</a>
+    </div>
+</form>

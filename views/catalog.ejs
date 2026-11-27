@@ -1,0 +1,43 @@
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Книжный магазин</p>
+        <h1>Каталог книг</h1>
+        <p class="page-description">Выберите книгу и добавьте её в корзину.</p>
+    </div>
+    <a class="button button-secondary" href="/basket">Корзина · <%= basketCount %></a>
+</div>
+
+<% if (notice) { %>
+    <p class="notice" role="status"><%= notice %></p>
+<% } %>
+
+<% if (message) { %>
+    <p class="empty-state"><%= message %></p>
+<% } %>
+
+<% if (books.length > 0) { %>
+    <div class="table-scroll">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Название</th>
+                    <th>Автор</th>
+                    <th>Год издания</th>
+                    <th>Цена, руб.</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <% books.forEach(function(book) { %>
+                    <tr>
+                        <td><%= book.title %></td>
+                        <td><%= book.author %></td>
+                        <td><%= book.pubyear %></td>
+                        <td><%= book.price %></td>
+                        <td><a class="button button-small" href="/add_item_to_basket?id=<%= book.id %>">В корзину</a></td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    </div>
+<% } %>

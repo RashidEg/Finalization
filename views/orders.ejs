@@ -1,0 +1,70 @@
+<a class="back-link" href="/admin">← Назад в админку</a>
+<p class="eyebrow">Панель управления</p>
+<div class="page-heading">
+    <div>
+        <h1><%= cancelledOrders ? 'Отменённые заказы' : 'Заказы' %></h1>
+        <p class="page-description"><%= cancelledOrders ? 'Заказы, отменённые покупателями или администратором.' : 'Список активных заказов покупателей.' %></p>
+    </div>
+    <a class="button button-secondary" href="<%= cancelledOrders ? '/admin/orders' : '/admin/cancelled_orders' %>">
+        <%= cancelledOrders ? 'Активные заказы' : 'Отменённые заказы' %>
+    </a>
+</div>
+
+<% if (notice) { %>
+    <p class="notice" role="status"><%= notice %></p>
+<% } %>
+
+<% if (orders.length === 0) { %>
+    <p class="empty-state"><%= cancelledOrders ? 'Отменённых заказов пока нет.' : 'Активных заказов пока нет.' %></p>
+<% } %>
+
+<% orders.forEach(function(order) { %>
+    <section class="order-card">
+        <div class="order-heading">
+            <h2>Заказ № <%= order.order_id %></h2>
+            <% if (cancelledOrders) { %>
+                <span class="status-badge">Отменён</span>
+            <% } else { %>
+                <form class="inline-form" action="/admin/cancel_order" method="post">
+                    <input type="hidden" name="order_id" value="<%= order.order_id %>">
+                    <button class="button button-small button-quiet" type="submit">Отменить заказ</button>
+                </form>
+            <% } %>
+        </div>
+        <div class="order-details">
+            <p><strong>Заказчик:</strong> <%= order.customer %></p>
+            <p><strong>Email:</strong> <%= order.email %></p>
+            <p><strong>Телефон:</strong> <%= order.phone %></p>
+            <p><strong>Адрес:</strong> <%= order.address %></p>
+            <p><strong>Дата:</strong> <%= new Date(order.created * 1000).toLocaleString('ru-RU') %></p>
+        </div>
+        <h3>Состав заказа</h3>
+        <div class="table-scroll">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Название</th>
+                        <th>Автор</th>
+                        <th>Год</th>
+                        <th>Цена, руб.</th>
+                        <th>Количество</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% order.items.forEach(function(item, index) { %>
+                        <tr>
+                            <td><%= index + 1 %></td>
+                            <td><%= item.title %></td>
+                            <td><%= item.author %></td>
+                            <td><%= item.pubyear %></td>
+                            <td><%= item.price %></td>
+                            <td><%= item.quantity %></td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+        <p class="order-total">Итого: <%= order.total %> руб.</p>
+    </section>
+<% }); %>

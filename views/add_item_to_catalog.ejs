@@ -1,0 +1,25 @@
+<a class="back-link" href="/admin">← Назад в админку</a>
+<p class="eyebrow">Каталог</p>
+<h1>Добавить книгу</h1>
+<form class="form-card form-stack" action="save_item_to_catalog" method="post">
+    <div class="form-field">
+        <label for="title">Название</label>
+        <input id="title" type="text" name="title" required>
+    </div>
+    <div class="form-field">
+        <label for="author">Автор</label>
+        <input id="author" type="text" name="author" required>
+    </div>
+    <div class="form-field">
+        <label for="pubyear">Год издания</label>
+        <input id="pubyear" type="number" name="pubyear" min="0" max="9999" required>
+    </div>
+    <div class="form-field">
+        <label for="price">Цена (руб.)</label>
+        <input id="price" type="number" name="price" min="0" max="999999" required>
+    </div>
+    <div class="form-actions">
+        <button type="submit">Добавить книгу</button>
+        <a href="/admin">Отмена</a>
+    </div>
+</form>

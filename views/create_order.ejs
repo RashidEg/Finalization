@@ -1,0 +1,25 @@
+<a class="back-link" href="/basket">← Вернуться в корзину</a>
+<p class="eyebrow">Оформление</p>
+<h1>Данные для доставки</h1>
+<p class="page-description">Заполните контактные данные, чтобы оформить заказ.</p>
+<form class="form-card form-stack" action="save_order" method="post">
+    <div class="form-field">
+        <label for="customer">Ваше имя</label>
+        <input id="customer" type="text" name="customer" autocomplete="name" required>
+    </div>
+    <div class="form-field">
+        <label for="email">Электронная почта</label>
+        <input id="email" type="email" name="email" autocomplete="email" required>
+    </div>
+    <div class="form-field">
+        <label for="phone">Телефон для связи</label>
+        <input id="phone" type="tel" name="phone" autocomplete="tel" required>
+    </div>
+    <div class="form-field">
+        <label for="address">Адрес доставки</label>
+        <input id="address" type="text" name="address" autocomplete="street-address" required>
+    </div>
+    <div class="form-actions">
+        <button type="submit">Оформить заказ</button>
+    </div>
+</form>

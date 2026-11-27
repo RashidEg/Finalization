@@ -1,0 +1,53 @@
+<a class="back-link" href="/admin">← Назад в админку</a>
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Панель управления</p>
+        <h1>Каталог книг</h1>
+        <p class="page-description">Изменяйте данные книг или удаляйте ненужные.</p>
+    </div>
+    <a class="button" href="/admin/add_item_to_catalog">Добавить книгу</a>
+</div>
+
+<% if (notice) { %>
+    <p class="notice" role="status"><%= notice %></p>
+<% } %>
+<% if (error) { %>
+    <p class="notice notice-error" role="alert"><%= error %></p>
+<% } %>
+
+<% if (books.length === 0) { %>
+    <p class="empty-state">В каталоге пока нет книг.</p>
+<% } else { %>
+    <div class="table-scroll">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Название</th>
+                    <th>Автор</th>
+                    <th>Год</th>
+                    <th>Цена, руб.</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% books.forEach(function(book) { %>
+                    <tr>
+                        <td><%= book.title %></td>
+                        <td><%= book.author %></td>
+                        <td><%= book.pubyear %></td>
+                        <td><%= book.price %></td>
+                        <td>
+                            <div class="catalog-actions">
+                                <a class="button button-small button-secondary" href="/admin/edit_item_to_catalog?id=<%= book.id %>">Изменить</a>
+                                <form class="inline-form" action="/admin/delete_item_from_catalog" method="post" onsubmit="return confirm('Удалить эту книгу из каталога?')">
+                                    <input type="hidden" name="id" value="<%= book.id %>">
+                                    <button class="button button-small button-quiet" type="submit">Удалить</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    </div>
+<% } %>

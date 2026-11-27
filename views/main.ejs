@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Книжный магазин</title>
+    <link rel="stylesheet" href="/css/eshop.css">
+</head>
+<body>
+    <div class="site-shell">
+        <header class="site-header">
+            <a class="brand" href="/catalog">
+                <span class="brand-mark" aria-hidden="true">К</span>
+                <span>Книжный магазин<small>Книги для новых открытий</small></span>
+            </a>
+            <nav class="site-nav" aria-label="Основная навигация">
+                <a href="/catalog">Каталог</a>
+                <a href="/basket">Корзина</a>
+                <a href="/admin">Админ-панель</a>
+            </nav>
+        </header>
+        <main class="page-card">
+            <%- body %>
+        </main>
+        <footer class="site-footer">Книжный магазин</footer>
+    </div>
+</body>
+</html>
